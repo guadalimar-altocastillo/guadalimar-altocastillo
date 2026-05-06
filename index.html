@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyectos Personales 2026 de los Colegios Altocastillo y Guadalimar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #0b4a82;
+            --azul-dark: #050a19;
+            --rojo: #b84949;
+            --dorado: #d4a017;
+            --texto-claro: #f5f7fb;
+            --texto-suave: #9ea7c4;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top, #101932 0%, #050812 55%, #03040a 100%);
+            color: var(--texto-claro);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(11,74,130,0.3) 0, transparent 50%),
+                radial-gradient(circle at 80% 0%, rgba(180,73,73,0.25) 0, transparent 60%),
+                linear-gradient(135deg, #050812 0%, #0a1023 45%, #050812 100%);
+        }
+
+        .bg-grid::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(11,74,130,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(11,74,130,0.08) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.5;
+        }
+
+        .scan {
+            position: fixed;
+            top: 0;
+            left: -60%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,160,23,0.12), transparent);
+            mix-blend-mode: screen;
+            animation: scanAnim 12s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .scan.second {
+            animation-delay: -6s;
+        }
+
+        @keyframes scanAnim {
+            0%   { left: -60%; opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { left: 120%; opacity: 0; }
+        }
+
+        header {
+            padding: 22px 32px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: linear-gradient(90deg, rgba(3,4,12,0.92), rgba(3,4,12,0.75));
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5) 0, transparent 55%),
+                        linear-gradient(135deg, rgba(11,74,130,0.8), rgba(5,15,40,0.9));
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
+                        0 14px 28px rgba(0,0,0,0.7);
+        }
+
+        .brand-logo img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 14px rgba(0,0,0,0.7));
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .brand-text-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .brand-text-sub {
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-suave);
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            background: rgba(11,74,130,0.25);
+            border-color: rgba(11,74,130,0.7);
+        }
+
+        nav a.primary-link {
+            background: linear-gradient(135deg, var(--azul), #1e4fa3);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.16);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.7);
+        }
+
+        nav a.primary-link:hover {
+            filter: brightness(1.08);
+        }
+
+        main {
+            max-width: 1120px;
+            width: 100%;
+            padding: 28px 22px 40px;
+            margin: 0 auto;
+        }
+
+        .intro {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 30px;
+            align-items: flex-end;
+        }
+
+        .intro-text h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .intro-text h1 span {
+            color: var(--dorado);
+        }
+
+        .intro-text p {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            max-width: 560px;
+        }
+
+        .badge-curso {
+            border-radius: 999px;
+            border: 1px solid rgba(212,160,23,0.6);
+            background: radial-gradient(circle at 30% 0%, rgba(212,160,23,0.38), transparent 65%),
+                        rgba(212,160,23,0.08);
+            padding: 10px 18px;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dorado);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--dorado);
+            animation: blink 1.8s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.2; }
+        }
+
+        .section {
+            margin-top: 22px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .section-title span.icon {
+            font-size: 1.2rem;
+        }
+
+        .section-sub {
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        a.card-link {
+            text-decoration: none;
+            color: inherit;
+            flex: 1 1 260px;
+            max-width: 340px;
+        }
+
+        .card {
+            position: relative;
+            padding: 18px 18px 14px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(6,10,27,0.96));
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.85);
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 0 0, rgba(11,74,130,0.6), transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(212,160,23,0.35), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.95);
+            border-color: rgba(212,160,23,0.6);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(6,10,27,0.98));
+        }
+
+        .card:hover::before {
+            opacity: 0.9;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.75);
+        }
+
+        .card-icon.pep {
+            background: radial-gradient(circle at 20% 20%, rgba(30,79,163,0.8), rgba(5,20,50,1));
+        }
+
+        .card-icon.sec {
+            background: radial-gradient(circle at 20% 20%, rgba(184,73,73,0.85), rgba(60,10,20,1));
+        }
+
+        .card-pill {
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--texto-claro);
+            background: rgba(0,0,0,0.45);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .card h3 {
+            margin: 4px 0 4px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--texto-suave);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: rgba(199,203,224,0.9);
+            position: relative;
+            z-index: 1;
+        }
+
+        .arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            color: #f0f1f9;
+        }
+
+        .arrow svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.18s ease;
+        }
+
+        .card:hover .arrow svg {
+            transform: translateX(4px);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 18px 22px 22px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: linear-gradient(90deg, rgba(3,4,12,0.95), rgba(3,4,12,0.85));
+        }
+
+        .footer-left {
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--dorado);
+        }
+
+        @media (max-width: 840px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            nav {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+            .intro {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="scan"></div>
+<div class="scan second"></div>
+
+<header>
+    <div class="brand">
+        <div class="brand-logo">
+            <!-- Ruta corregida del logo -->
+            <img src="src/logoattendis.gif" alt="Logo Attendis">
+        </div>
+        <div class="brand-text">
+            <div class="brand-text-title">Guadalimar · Altocastillo</div>
+            <div class="brand-text-sub">Proyectos PEP &amp; PAI</div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="proyectos.html" class="primary-link">Proyectos</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="intro">
+        <div class="intro-text">
+            <h1>Proyectos <span>Personales</span></h1>
+            <p>
+                Selección de proyectos del colegio Guadalimar y Altocastillo en el curso 2025/26,
+                elaborados por los alumnos dentro de los programas PEP y PAI,
+                con foco en comunicación, ciencia, tecnología y salud.
+            </p>
+        </div>
+        <div class="badge-curso">
+            <span class="badge-dot"></span>
+            Curso 2025 / 2026
+            <span class="badge-dot"></span>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">
+                <span class="icon">📡</span>
+                <span>Proyectos PEP</span>
+            </div>
+            <div class="section-sub">Aprendizaje interdisciplinar desde una mirada tecnológica y social.</div>
+        </div>
+
+        <div class="cards">
+
+            <a class="card-link" href="proyectos/PEP/Comunicacion_Redes_Sociales/index.html">
+                <article class="card">
+                    <div class="card-top">
+                        <div class="card-icon pep">📡</div>
+                        <span class="card-pill">PEP · Comunicación</span>
+                    </div>
+                    <h3>Comunicación y Redes Sociales</h3>
+                    <p class="card-desc">
+                        Uso responsable de las redes, identidad digital y habilidades de comunicación en un entorno hiperconectado.
+                    </p>
+                    <div class="card-footer">
+                        <span>4.º ESO · TIC</span>
+                        <span class="arrow">
+                            Ver proyecto
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 12h12M13 7l5 5-5 5"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            </a>
+
+            <a class="card-link" href="proyectos/PEP/Tecnologia_en_el_deporte/index.html">
+                <article class="card">
+                    <div class="card-top">
+                        <div class="card-icon pep">⏱️</div>
+                        <span class="card-pill">PEP · Deporte</span>
+                    </div>
+                    <h3>El deporte en la ciencia</h3>
+                    <p class="card-desc">
+                        Tiempo, física y ciencia aplicada al entrenamiento para mejorar el rendimiento y prevenir lesiones.
+                    </p>
+                    <div class="card-footer">
+                        <span>Educación Física</span>
+                        <span class="arrow">
+                            Ver proyecto
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 12h12M13 7l5 5-5 5"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            </a>
+
+            <a class="card-link" href="proyectos/PEP/Tecnologia_coche/index.html">
+                <article class="card">
+                    <div class="card-top">
+                        <div class="card-icon pep">🚗</div>
+                        <span class="card-pill">PEP · Tecnología</span>
+                    </div>
+                    <h3>La tecnología y el ser humano</h3>
+                    <p class="card-desc">
+                        Innovaciones tecnológicas que mejoran la seguridad, la movilidad y la calidad de vida en nuestra sociedad.
+                    </p>
+                    <div class="card-footer">
+                        <span>Tecnología · Física</span>
+                        <span class="arrow">
+                            Ver proyecto
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 12h12M13 7l5 5-5 5"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">
+                <span class="icon">🥕</span>
+                <span>Proyectos PAI</span>
+            </div>
+            <div class="section-sub">Salud, deporte y bienestar con enfoque práctico y cercano.</div>
+        </div>
+
+        <div class="cards">
+
+            <a class="card-link" href="proyectos/SEC/Guia_nutricional/index.html">
+                <article class="card">
+                    <div class="card-top">
+                        <div class="card-icon sec">🥕</div>
+                        <span class="card-pill">PAI · Salud</span>
+                    </div>
+                    <h3>Guía nutricional para adolescentes</h3>
+                    <p class="card-desc">
+                        Claves para una alimentación equilibrada, lectura de etiquetas y creación de menús saludables.
+                    </p>
+                    <div class="card-footer">
+                        <span>Biología · Orientación</span>
+                        <span class="arrow">
+                            Ver proyecto
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 12h12M13 7l5 5-5 5"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            </a>
+
+            <a class="card-link" href="proyectos/SEC/Entrenador_personal_inteligente/index.html">
+                <article class="card">
+                    <div class="card-top">
+                        <div class="card-icon sec">🏋️‍♀️</div>
+                        <span class="card-pill">PAI · Deporte</span>
+                    </div>
+                    <h3>Entrenador virtual inteligente</h3>
+                    <p class="card-desc">
+                        Herramientas digitales para planificar entrenamientos, registrar avances y cuidar la salud.
+                    </p>
+                    <div class="card-footer">
+                        <span>Educación Física · TIC</span>
+                        <span class="arrow">
+                            Ver proyecto
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 12h12M13 7l5 5-5 5"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-left">
+        Guadalimar Altocastillo
+    </div>
+    <div class="footer-right">
+        <span class="footer-dot"></span>
+        <span>Formando personas, transformando la sociedad</span>
+    </div>
+</footer>
+
+</body>
+</html>

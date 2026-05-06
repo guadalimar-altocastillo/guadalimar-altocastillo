@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página en construcción · Guadalimar Altocastillo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #0b4a82;
+            --azul-dark: #050a19;
+            --rojo: #b84949;
+            --dorado: #d4a017;
+            --texto-claro: #f5f7fb;
+            --texto-suave: #9ea7c4;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top, #101932 0%, #050812 55%, #03040a 100%);
+            color: var(--texto-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, #050812 0%, #0a1023 40%, #050812 100%);
+            z-index: -3;
+        }
+
+        .bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(11,74,130,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(11,74,130,0.07) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.6;
+        }
+
+        .scan {
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+            mix-blend-mode: screen;
+            animation: scanAnim 10s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .scan.second {
+            animation-delay: -5s;
+        }
+
+        @keyframes scanAnim {
+            0%   { left: -60%; opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { left: 120%; opacity: 0; }
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, transparent 40%, rgba(0,0,0,0.85) 110%);
+            z-index: -1;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 620px;
+            padding: 26px;
+        }
+
+        .card {
+            position: relative;
+            border-radius: 26px;
+            padding: 26px 26px 24px;
+            background: radial-gradient(circle at 0 0, rgba(11,74,130,0.4), transparent 55%),
+                        radial-gradient(circle at 100% 100%, rgba(212,160,23,0.35), transparent 55%),
+                        rgba(8,12,30,0.95);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 26px 65px rgba(0,0,0,0.9);
+            overflow: hidden;
+        }
+
+        .card::before,
+        .card::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+
+        .card::before {
+            width: 220px;
+            height: 220px;
+            top: -80px;
+            left: -70px;
+            background: radial-gradient(circle, rgba(11,74,130,0.9), transparent 60%);
+        }
+
+        .card::after {
+            width: 260px;
+            height: 260px;
+            bottom: -110px;
+            right: -90px;
+            background: radial-gradient(circle, rgba(212,160,23,0.9), transparent 60%);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 18px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-glow {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5) 0, transparent 55%),
+                        linear-gradient(135deg, rgba(11,74,130,0.9), rgba(4,14,36,1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
+                        0 16px 30px rgba(0,0,0,0.8);
+        }
+
+        .logo-glow img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .logo-text-main {
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .logo-text-sub {
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .status-pill {
+            border-radius: 999px;
+            border: 1px solid rgba(212,160,23,0.6);
+            background: rgba(212,160,23,0.08);
+            color: var(--dorado);
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--dorado);
+            animation: blink 1.6s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.2; }
+        }
+
+        .card-body {
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-body h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .card-body h1 span {
+            color: var(--dorado);
+        }
+
+        .lead {
+            font-size: 0.93rem;
+            color: var(--texto-suave);
+            margin-bottom: 10px;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            color: rgba(196,200,222,0.92);
+            margin-bottom: 20px;
+        }
+
+        .progress-wrap {
+            margin-bottom: 18px;
+        }
+
+        .progress-label {
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+
+        .progress-inner {
+            width: 70%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--azul), var(--dorado), var(--rojo));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-inner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255,255,255,0.7), transparent 40%, transparent 60%, rgba(255,255,255,0.7));
+            transform: translateX(-100%);
+            animation: shine 1.6s linear infinite;
+        }
+
+        @keyframes shine {
+            to { transform: translateX(100%); }
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: 1px solid transparent;
+            padding: 9px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--azul), #1e4fa3);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.14);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.85);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 30px rgba(0,0,0,0.9);
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.04);
+            color: var(--texto-claro);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-icon {
+            font-size: 1.05rem;
+        }
+
+        .card-footer {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.75rem;
+            color: var(--texto-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .footer-right {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 620px) {
+            .card {
+                padding-inline: 20px;
+            }
+            .card-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="scan"></div>
+<div class="scan second"></div>
+<div class="overlay"></div>
+
+<div class="wrap">
+    <div class="card">
+
+        <div class="card-top">
+            <div class="logo-area">
+                <div class="logo-glow">
+                    <!-- Ruta corregida del logo -->
+                    <img src="../../../src/logoattendis.gif" alt="Logo Attendis">
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-main">Guadalimar · Altocastillo</div>
+                    <div class="logo-text-sub">Attendis</div>
+                </div>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                En construcción
+            </div>
+        </div>
+
+        <div class="card-body">
+            <h1>Página <span>en construcción</span></h1>
+            <p class="lead">
+                Estamos trabajando en este proyecto para ofrecerte contenidos de calidad,
+                alineados con el proyecto educativo de Attendis.
+            </p>
+            <p class="sub">
+                En breve podrás consultar aquí toda la información, materiales y recursos
+                preparados por los alumnos y profesores.
+            </p>
+
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span>Progreso estimado</span>
+                    <span>70&nbsp;%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-inner"></div>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                
+                <a href="../../../index.html" class="btn btn-ghost">
+                    <span class="btn-icon">🏠</span>
+                    Ir a la página principal
+                </a>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <div class="footer-left">
+                Proyecto educativo Attendis
+            </div>
+            <div class="footer-right">
+                Como tú lo harías
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
