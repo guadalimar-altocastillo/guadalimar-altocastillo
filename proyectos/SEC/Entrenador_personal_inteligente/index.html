@@ -1,437 +1,1503 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Página en construcción · Guadalimar Altocastillo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Trainer — Sol Herrera</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a1f5e;
+    --navy-dark: #0d1240;
+    --red: #cc1f2d;
+    --gold: #f5c518;
+    --white: #ffffff;
+    --light: #f5f5f0;
+    --gray: #e0e0e0;
+    --text: #1a1a2e;
+    --sidebar-w: 260px;
+  }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+  }
 
-        :root {
-            --azul: #0b4a82;
-            --azul-dark: #050a19;
-            --rojo: #b84949;
-            --dorado: #d4a017;
-            --texto-claro: #f5f7fb;
-            --texto-suave: #9ea7c4;
-        }
+  /* SIDEBAR */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--navy-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(.77,0,.18,1);
+    z-index: 100;
+    position: relative;
+    flex-shrink: 0;
+  }
 
-        body {
-            min-height: 100vh;
-            font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: radial-gradient(circle at top, #101932 0%, #050812 55%, #03040a 100%);
-            color: var(--texto-claro);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
 
-        .bg {
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(135deg, #050812 0%, #0a1023 40%, #050812 100%);
-            z-index: -3;
-        }
+  .sidebar-logo .logo-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
 
-        .bg::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(11,74,130,0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(11,74,130,0.07) 1px, transparent 1px);
-            background-size: 80px 80px;
-            opacity: 0.6;
-        }
+  .sidebar-logo .logo-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
 
-        .scan {
-            position: absolute;
-            top: 0;
-            left: -60%;
-            width: 40%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
-            mix-blend-mode: screen;
-            animation: scanAnim 10s ease-in-out infinite;
-            pointer-events: none;
-            z-index: -2;
-        }
+  #sidebar nav {
+    flex: 1;
+    padding: 16px 0;
+    overflow-y: auto;
+  }
 
-        .scan.second {
-            animation-delay: -5s;
-        }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-left: 3px solid transparent;
+    position: relative;
+  }
 
-        @keyframes scanAnim {
-            0%   { left: -60%; opacity: 0; }
-            10%  { opacity: 1; }
-            90%  { opacity: 1; }
-            100% { left: 120%; opacity: 0; }
-        }
+  .nav-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
 
-        .overlay {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 0%, transparent 40%, rgba(0,0,0,0.85) 110%);
-            z-index: -1;
-        }
+  .nav-item.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: rgba(245,197,24,0.08);
+  }
 
-        .wrap {
-            width: 100%;
-            max-width: 620px;
-            padding: 26px;
-        }
+  .nav-item .nav-icon { font-size: 18px; width: 22px; text-align: center; }
 
-        .card {
-            position: relative;
-            border-radius: 26px;
-            padding: 26px 26px 24px;
-            background: radial-gradient(circle at 0 0, rgba(11,74,130,0.4), transparent 55%),
-                        radial-gradient(circle at 100% 100%, rgba(212,160,23,0.35), transparent 55%),
-                        rgba(8,12,30,0.95);
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: 0 26px 65px rgba(0,0,0,0.9);
-            overflow: hidden;
-        }
+  /* MAIN CONTENT */
+  #main {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
 
-        .card::before,
-        .card::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0.25;
-        }
+  /* TOPBAR */
+  #topbar {
+    background: var(--white);
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--gray);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
 
-        .card::before {
-            width: 220px;
-            height: 220px;
-            top: -80px;
-            left: -70px;
-            background: radial-gradient(circle, rgba(11,74,130,0.9), transparent 60%);
-        }
+  .topbar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--navy);
+    letter-spacing: 2px;
+  }
 
-        .card::after {
-            width: 260px;
-            height: 260px;
-            bottom: -110px;
-            right: -90px;
-            background: radial-gradient(circle, rgba(212,160,23,0.9), transparent 60%);
-        }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 18px;
-        }
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--red));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 14px;
+  }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
+  /* PAGES */
+  .page { display: none; flex: 1; flex-direction: column; }
+  .page.active { display: flex; }
 
-        .logo-glow {
-            width: 68px;
-            height: 68px;
-            border-radius: 18px;
-            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5) 0, transparent 55%),
-                        linear-gradient(135deg, rgba(11,74,130,0.9), rgba(4,14,36,1));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
-                        0 16px 30px rgba(0,0,0,0.8);
-        }
+  /* ===== HOME ===== */
+  #page-home {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #1a1f5e 50%, #2d1b4e 100%);
+    min-height: calc(100vh - 64px);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
 
-        .logo-glow img {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-        }
+  .home-hero {
+    position: relative;
+    padding: 60px 48px 40px;
+    z-index: 2;
+  }
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(204,31,45,0.3) 0%, transparent 70%);
+    z-index: 0;
+  }
 
-        .logo-text-main {
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-        }
+  .home-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
 
-        .logo-text-sub {
-            font-size: 0.78rem;
-            color: var(--texto-suave);
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
+  .home-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    color: #fff;
+    line-height: 0.95;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
 
-        .status-pill {
-            border-radius: 999px;
-            border: 1px solid rgba(212,160,23,0.6);
-            background: rgba(212,160,23,0.08);
-            color: var(--dorado);
-            font-size: 0.7rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            padding: 8px 16px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
+  .home-headline span { color: var(--gold); }
 
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--dorado);
-            animation: blink 1.6s ease-in-out infinite;
-        }
+  .home-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    max-width: 360px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50%       { opacity: 0.2; }
-        }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
 
-        .card-body {
-            margin-top: 6px;
-            position: relative;
-            z-index: 1;
-        }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,197,24,0.4); }
 
-        .card-body h1 {
-            font-size: 1.7rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 0 48px 40px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
 
-        .card-body h1 span {
-            color: var(--dorado);
-        }
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    padding: 24px 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
 
-        .lead {
-            font-size: 0.93rem;
-            color: var(--texto-suave);
-            margin-bottom: 10px;
-        }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
 
-        .sub {
-            font-size: 0.85rem;
-            color: rgba(196,200,222,0.92);
-            margin-bottom: 20px;
-        }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
 
-        .progress-wrap {
-            margin-bottom: 18px;
-        }
+  .home-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 48px 48px;
+  }
 
-        .progress-label {
-            font-size: 0.78rem;
-            color: var(--texto-suave);
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-        }
+  .home-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
 
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            border-radius: 999px;
-            background: rgba(255,255,255,0.08);
-            overflow: hidden;
-        }
+  .home-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
 
-        .progress-inner {
-            width: 70%;
-            height: 100%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, var(--azul), var(--dorado), var(--rojo));
-            position: relative;
-            overflow: hidden;
-        }
+  .home-card-icon { font-size: 32px; margin-bottom: 12px; }
 
-        .progress-inner::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(120deg, rgba(255,255,255,0.7), transparent 40%, transparent 60%, rgba(255,255,255,0.7));
-            transform: translateX(-100%);
-            animation: shine 1.6s linear infinite;
-        }
+  .home-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
 
-        @keyframes shine {
-            to { transform: translateX(100%); }
-        }
+  .home-card-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
 
-        .card-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+  /* ===== EJERCICIOS ===== */
+  #page-ejercicios { padding: 32px; background: var(--light); }
 
-        .btn {
-            border-radius: 999px;
-            border: 1px solid transparent;
-            padding: 9px 18px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-            text-decoration: none;
-        }
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--azul), #1e4fa3);
-            color: #ffffff;
-            border-color: rgba(255,255,255,0.14);
-            box-shadow: 0 12px 26px rgba(0,0,0,0.85);
-        }
+  .page-header-bar {
+    width: 5px; height: 40px;
+    background: var(--red);
+    border-radius: 3px;
+  }
 
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 16px 30px rgba(0,0,0,0.9);
-        }
+  .page-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--navy);
+    letter-spacing: 2px;
+  }
 
-        .btn-ghost {
-            background: rgba(255,255,255,0.04);
-            color: var(--texto-claro);
-            border-color: rgba(255,255,255,0.12);
-        }
+  .ejercicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
 
-        .btn-ghost:hover {
-            background: rgba(255,255,255,0.08);
-            transform: translateY(-1px);
-        }
+  .ejercicio-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 2px solid transparent;
+  }
 
-        .btn-icon {
-            font-size: 1.05rem;
-        }
+  .ejercicio-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); border-color: var(--navy); }
 
-        .card-footer {
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            font-size: 0.75rem;
-            color: var(--texto-suave);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  .ejercicio-img {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
 
-        .footer-left {
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
+  .ejercicio-img.navy { background: linear-gradient(135deg, var(--navy), #2a336e); }
+  .ejercicio-img.red { background: linear-gradient(135deg, var(--red), #8b0000); }
+  .ejercicio-img.gold { background: linear-gradient(135deg, #c8921a, var(--gold)); }
 
-        .footer-right {
-            opacity: 0.8;
-        }
+  .ejercicio-tag {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
 
-        @media (max-width: 620px) {
-            .card {
-                padding-inline: 20px;
-            }
-            .card-top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 14px;
-            }
-        }
-    </style>
+  .ejercicio-body { padding: 18px; }
+
+  .ejercicio-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .ejercicio-meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+
+  .ejercicio-desc { font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 14px; }
+
+  .ejercicio-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-navy { background: rgba(26,31,94,0.1); color: var(--navy); }
+  .badge-red { background: rgba(204,31,45,0.1); color: var(--red); }
+  .badge-gold { background: rgba(245,197,24,0.2); color: #8a6a00; }
+
+  /* ===== SESIONES ===== */
+  #page-sesiones { padding: 32px; background: var(--light); }
+
+  .calendar-wrap {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    margin-bottom: 24px;
+  }
+
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .cal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--navy);
+    letter-spacing: 2px;
+  }
+
+  .cal-nav { display: flex; gap: 8px; }
+
+  .cal-btn {
+    width: 36px; height: 36px;
+    border: 2px solid var(--gray);
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .cal-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+
+  .cal-day-name {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #aaa;
+    text-transform: uppercase;
+    padding: 8px 4px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    font-weight: 500;
+  }
+
+  .cal-day:hover { background: var(--light); }
+  .cal-day.empty { cursor: default; }
+  .cal-day.today { background: var(--navy); color: #fff; font-weight: 700; }
+  .cal-day.selected { background: var(--red); color: #fff; }
+  .cal-day.has-session::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .sessions-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .session-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--navy);
+    transition: all 0.2s;
+  }
+
+  .session-item:hover { transform: translateX(4px); }
+  .session-item.completed { border-left-color: #22c55e; }
+  .session-item.upcoming { border-left-color: var(--gold); }
+
+  .session-date {
+    text-align: center;
+    min-width: 48px;
+  }
+
+  .session-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .session-month { font-size: 11px; color: #888; text-transform: uppercase; }
+
+  .session-info { flex: 1; }
+
+  .session-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .session-detail { font-size: 12px; color: #888; }
+
+  .session-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  .status-done { background: #dcfce7; color: #16a34a; }
+  .status-pending { background: #fef3c7; color: #d97706; }
+  .status-missed { background: #fee2e2; color: #dc2626; }
+
+  /* ===== DIETA ===== */
+  #page-dieta { padding: 32px; background: var(--light); }
+
+  .dieta-week {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    margin-bottom: 24px;
+  }
+
+  .dieta-week-header {
+    background: var(--navy);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dieta-week-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  .dieta-week-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+  .dieta-table { width: 100%; border-collapse: collapse; }
+
+  .dieta-table th {
+    background: var(--light);
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+    text-align: left;
+    letter-spacing: 1px;
+  }
+
+  .dieta-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--gray);
+    color: #444;
+  }
+
+  .dieta-table tr:hover td { background: rgba(26,31,94,0.02); }
+
+  .meal-name { font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .meal-detail { font-size: 12px; color: #888; }
+
+  .cal-pill {
+    background: rgba(245,197,24,0.15);
+    color: #8a6a00;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, var(--navy), #2a336e);
+    border-radius: 14px;
+    padding: 24px 28px;
+    color: #fff;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .tip-icon { font-size: 40px; }
+
+  .tip-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .tip-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+  /* ===== FEEDBACK ===== */
+  #page-feedback { padding: 32px; background: var(--light); }
+
+  .feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .upload-zone {
+    background: #fff;
+    border: 2px dashed var(--gray);
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .upload-zone:hover { border-color: var(--navy); background: rgba(26,31,94,0.02); }
+
+  .upload-icon { font-size: 48px; }
+  .upload-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); text-transform: uppercase; }
+  .upload-sub { font-size: 13px; color: #888; }
+
+  .feedback-form {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  .feedback-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--navy);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--gray);
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: border 0.2s;
+    background: var(--light);
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    background: #fff;
+  }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .btn-submit {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 6px;
+    width: 100%;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .btn-submit:hover { background: #a01824; transform: translateY(-1px); }
+
+  /* ===== RESEÑAS ===== */
+  #page-resenas { padding: 32px; background: var(--light); }
+
+  .resenas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .resena-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+    border-top: 4px solid var(--navy);
+  }
+
+  .resena-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+
+  .resena-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+
+  .resena-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .resena-name { font-weight: 700; font-size: 14px; color: var(--navy); }
+  .resena-date { font-size: 11px; color: #aaa; }
+
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 10px; }
+
+  .resena-text { font-size: 13px; color: #555; line-height: 1.6; }
+
+  /* ===== CONTACTO ===== */
+  #page-contacto { padding: 32px; background: var(--light); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+  }
+
+  .contact-card:hover { transform: translateX(4px); }
+
+  .contact-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .contact-label { font-size: 11px; color: #888; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .contact-value { font-size: 16px; font-weight: 600; color: var(--navy); }
+
+  .contact-form-wrap {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  .contact-form-wrap h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--navy);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  /* INFO SOBRE MI */
+  #page-info { padding: 32px; background: var(--light); }
+
+  .info-hero {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    border-radius: 20px;
+    padding: 48px;
+    color: #fff;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-hero::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(245,197,24,0.1);
+  }
+
+  .info-avatar-big {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), #ff4d5a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    flex-shrink: 0;
+    border: 4px solid var(--gold);
+    position: relative; z-index: 1;
+  }
+
+  .info-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 3px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+
+  .info-role {
+    color: var(--gold);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+
+  .info-desc {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 420px;
+    position: relative; z-index: 1;
+  }
+
+  .info-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .info-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+
+  .info-card-icon { font-size: 36px; margin-bottom: 10px; }
+  .info-card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); text-transform: uppercase; margin-bottom: 6px; }
+  .info-card-text { font-size: 13px; color: #666; line-height: 1.5; }
+
+  /* MOBILE */
+  #menu-toggle {
+    display: none;
+    position: fixed;
+    top: 14px; left: 14px;
+    z-index: 200;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+
+  #sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 90;
+  }
+
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      transform: translateX(-100%);
+      z-index: 100;
+    }
+
+    #sidebar.open { transform: translateX(0); }
+    #sidebar-overlay.open { display: block; }
+    #menu-toggle { display: flex; }
+
+    #main { height: 100vh; }
+    #topbar { padding: 0 16px 0 70px; }
+
+    .home-hero { padding: 32px 20px 24px; }
+    .home-stats { margin: 0 20px 24px; }
+    .home-bottom { grid-template-columns: 1fr; padding: 0 20px 32px; }
+
+    #page-ejercicios,
+    #page-sesiones,
+    #page-dieta,
+    #page-feedback,
+    #page-resenas,
+    #page-contacto,
+    #page-info { padding: 20px 16px; }
+
+    .feedback-grid,
+    .contact-grid,
+    .info-cards { grid-template-columns: 1fr; }
+
+    .info-hero { flex-direction: column; padding: 32px 24px; gap: 20px; }
+    .info-name { font-size: 36px; }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border-left: 4px solid var(--gold);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 500;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(26,31,94,0.2); border-radius: 3px; }
+</style>
 </head>
 <body>
 
-<div class="bg"></div>
-<div class="scan"></div>
-<div class="scan second"></div>
-<div class="overlay"></div>
+<button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-<div class="wrap">
-    <div class="card">
-
-        <div class="card-top">
-            <div class="logo-area">
-                <div class="logo-glow">
-                    <!-- Ruta corregida del logo -->
-                    <img src="../../../src/logoattendis.gif" alt="Logo Attendis">
-                </div>
-                <div class="logo-text">
-                    <div class="logo-text-main">Guadalimar · Altocastillo</div>
-                    <div class="logo-text-sub">Attendis</div>
-                </div>
-            </div>
-
-            <div class="status-pill">
-                <span class="status-dot"></span>
-                En construcción
-            </div>
-        </div>
-
-        <div class="card-body">
-            <h1>Página <span>en construcción</span></h1>
-            <p class="lead">
-                Estamos trabajando en este proyecto para ofrecerte contenidos de calidad,
-                alineados con el proyecto educativo de Attendis.
-            </p>
-            <p class="sub">
-                En breve podrás consultar aquí toda la información, materiales y recursos
-                preparados por los alumnos y profesores.
-            </p>
-
-            <div class="progress-wrap">
-                <div class="progress-label">
-                    <span>Progreso estimado</span>
-                    <span>70&nbsp;%</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-inner"></div>
-                </div>
-            </div>
-
-            <div class="card-actions">
-                
-                <a href="../../../index.html" class="btn btn-ghost">
-                    <span class="btn-icon">🏠</span>
-                    Ir a la página principal
-                </a>
-            </div>
-        </div>
-
-        <div class="card-footer">
-            <div class="footer-left">
-                Proyecto educativo Attendis
-            </div>
-            <div class="footer-right">
-                Como tú lo harías
-            </div>
-        </div>
-
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-name">VIRTUAL TRAINER</div>
+    <div class="logo-sub">Sol Herrera · Fitness & Nutrition</div>
+  </div>
+  <nav>
+    <div class="nav-item active" onclick="navigate('home', this)">
+      <span class="nav-icon">🏠</span> Inicio
     </div>
-</div>
+    <div class="nav-item" onclick="navigate('sesiones', this)">
+      <span class="nav-icon">📅</span> Sesiones
+    </div>
+    <div class="nav-item" onclick="navigate('ejercicios', this)">
+      <span class="nav-icon">💪</span> Ejercicios Físicos
+    </div>
+    <div class="nav-item" onclick="navigate('dieta', this)">
+      <span class="nav-icon">🥗</span> Dieta Saludable
+    </div>
+    <div class="nav-item" onclick="navigate('feedback', this)">
+      <span class="nav-icon">📤</span> Feedback
+    </div>
+    <div class="nav-item" onclick="navigate('resenas', this)">
+      <span class="nav-icon">⭐</span> Reseñas
+    </div>
+    <div class="nav-item" onclick="navigate('contacto', this)">
+      <span class="nav-icon">📞</span> Contactame
+    </div>
+    <div class="nav-item" onclick="navigate('info', this)">
+      <span class="nav-icon">👤</span> Info sobre mí
+    </div>
+  </nav>
+</aside>
 
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <span class="topbar-title" id="topbar-title">INICIO</span>
+    <div class="topbar-right">
+      <span style="font-size:12px;color:#888;">Kiosco · Mayo 2025</span>
+      <div class="avatar">SH</div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="home-tag">Virtual Trainer AI</div>
+      <div class="home-headline">CONSIGUE TUS<br><span>LOGROS</span><br>HOY</div>
+      <div class="home-sub">Avanza cada día un pasito con tu Virtual Trainer. Ejercicio + alimentación = vida saludable.</div>
+      <button class="btn-primary" onclick="navigate('ejercicios', document.querySelector('[onclick*=ejercicios]'))">GO ACTIVE →</button>
+    </div>
+    <div class="home-stats">
+      <div class="stat-box">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Ejercicios</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Sesiones/sem</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Planes dieta</div>
+      </div>
+    </div>
+    <div class="home-bottom">
+      <div class="home-card" onclick="navigate('sesiones', document.querySelector('[onclick*=sesiones]'))">
+        <div class="home-card-icon">📅</div>
+        <div class="home-card-title">Mis Sesiones</div>
+        <div class="home-card-desc">Reserva tu sesión diaria y elige los días que mejor te vengan.</div>
+      </div>
+      <div class="home-card" onclick="navigate('dieta', document.querySelector('[onclick*=dieta]'))">
+        <div class="home-card-icon">🍝</div>
+        <div class="home-card-title">Dieta del día</div>
+        <div class="home-card-desc">Si realizas una sesión de 45 min, ¡come PASTA! La glucosa es clave.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EJERCICIOS -->
+  <div class="page" id="page-ejercicios" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>EJERCICIOS FÍSICOS</h2>
+    </div>
+    <div class="ejercicios-grid">
+      <div class="ejercicio-card">
+        <div class="ejercicio-img navy">
+          🧍<span class="ejercicio-tag">Fuerza</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-name">Burpees</div>
+          <div class="ejercicio-meta">3 series · 12 repeticiones</div>
+          <div class="ejercicio-desc">Ejercicio completo que activa todo el cuerpo. ¿Cómo hacerlo? Salta, agáchate y vuelve arriba. ¿Qué lograrás? Resistencia y quema de calorías.</div>
+          <div class="ejercicio-badges">
+            <span class="badge badge-navy">Full body</span>
+            <span class="badge badge-red">Cardio</span>
+          </div>
+        </div>
+      </div>
+      <div class="ejercicio-card">
+        <div class="ejercicio-img red">
+          🤸<span class="ejercicio-tag">Resistencia</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-name">Flexiones</div>
+          <div class="ejercicio-meta">3 series · 15 repeticiones</div>
+          <div class="ejercicio-desc">Fortalece pecho, hombros y tríceps. Mantén el cuerpo recto como una tabla durante toda la ejecución.</div>
+          <div class="ejercicio-badges">
+            <span class="badge badge-navy">Pecho</span>
+            <span class="badge badge-navy">Brazos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ejercicio-card">
+        <div class="ejercicio-img gold">
+          🏃<span class="ejercicio-tag">Aeróbico</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-name">Plancha</div>
+          <div class="ejercicio-meta">3 series · 1 minuto</div>
+          <div class="ejercicio-desc">Ejercicio isométrico esencial para el core. Mantén la posición y respira con calma. Mejora la postura y estabilidad.</div>
+          <div class="ejercicio-badges">
+            <span class="badge badge-gold">Core</span>
+            <span class="badge badge-navy">Postura</span>
+          </div>
+        </div>
+      </div>
+      <div class="ejercicio-card">
+        <div class="ejercicio-img navy">
+          🦵<span class="ejercicio-tag">Fuerza</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-name">Sentadillas</div>
+          <div class="ejercicio-meta">4 series · 20 repeticiones</div>
+          <div class="ejercicio-desc">El rey de los ejercicios de pierna. Activa cuádriceps, glúteos e isquiotibiales. Esencial para el rendimiento deportivo.</div>
+          <div class="ejercicio-badges">
+            <span class="badge badge-navy">Piernas</span>
+            <span class="badge badge-red">Glúteos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ejercicio-card">
+        <div class="ejercicio-img red">
+          🚴<span class="ejercicio-tag">Aeróbico</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-name">Jumping Jacks</div>
+          <div class="ejercicio-meta">3 series · 30 repeticiones</div>
+          <div class="ejercicio-desc">Perfecto para calentar y elevar la frecuencia cardíaca. Mejora la coordinación y quema calorías de forma eficiente.</div>
+          <div class="ejercicio-badges">
+            <span class="badge badge-gold">Cardio</span>
+            <span class="badge badge-navy">Coordinación</span>
+          </div>
+        </div>
+      </div>
+      <div class="ejercicio-card">
+        <div class="ejercicio-img gold">
+          💪<span class="ejercicio-tag">Resistencia</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-name">Mountain Climbers</div>
+          <div class="ejercicio-meta">3 series · 40 seg</div>
+          <div class="ejercicio-desc">Combina fuerza y cardio en un solo ejercicio. Trabaja core, hombros y piernas mientras mejoras la resistencia cardiovascular.</div>
+          <div class="ejercicio-badges">
+            <span class="badge badge-red">Cardio</span>
+            <span class="badge badge-gold">Core</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESIONES -->
+  <div class="page" id="page-sesiones" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>SESIONES</h2>
+    </div>
+    <div class="calendar-wrap">
+      <div class="cal-header">
+        <div class="cal-title" id="cal-month">MAYO 2025</div>
+        <div class="cal-nav">
+          <button class="cal-btn" onclick="changeMonth(-1)">‹</button>
+          <button class="cal-btn" onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <p style="font-size:13px;color:#888;margin-bottom:16px;">Recuerda que puedes elegir los días que quieras pero es bueno que el cuerpo descanse.</p>
+    <div class="sessions-list" id="sessions-list"></div>
+  </div>
+
+  <!-- DIETA -->
+  <div class="page" id="page-dieta" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>DIETA SALUDABLE</h2>
+    </div>
+    <div class="dieta-week">
+      <div class="dieta-week-header">
+        <div>
+          <div class="dieta-week-title">PLAN SEMANAL</div>
+          <div class="dieta-week-sub">Semana 1 — Comparativa semana 2</div>
+        </div>
+        <span style="color:rgba(255,255,255,0.7);font-size:13px;">🥗 Alimentación equilibrada</span>
+      </div>
+      <table class="dieta-table">
+        <thead>
+          <tr>
+            <th>Comida</th>
+            <th>Semana 1</th>
+            <th>Semana 2</th>
+            <th>Calorías aprox.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="meal-name">Desayuno</div><div class="meal-detail">07:30</div></td>
+            <td>Avena con frutas y nueces</td>
+            <td>Tostadas con aguacate y huevo</td>
+            <td><span class="cal-pill">380 kcal</span></td>
+          </tr>
+          <tr>
+            <td><div class="meal-name">Media mañana</div><div class="meal-detail">10:30</div></td>
+            <td>Yogur griego + plátano</td>
+            <td>Fruta de temporada</td>
+            <td><span class="cal-pill">180 kcal</span></td>
+          </tr>
+          <tr>
+            <td><div class="meal-name">Comida</div><div class="meal-detail">14:00</div></td>
+            <td>Pasta integral con verduras</td>
+            <td>Arroz con pollo y ensalada</td>
+            <td><span class="cal-pill">620 kcal</span></td>
+          </tr>
+          <tr>
+            <td><div class="meal-name">Merienda</div><div class="meal-detail">17:00</div></td>
+            <td>Frutos secos + infusión</td>
+            <td>Batido proteico</td>
+            <td><span class="cal-pill">210 kcal</span></td>
+          </tr>
+          <tr>
+            <td><div class="meal-name">Cena</div><div class="meal-detail">21:00</div></td>
+            <td>Salmón con brócoli al vapor</td>
+            <td>Tortilla de verduras</td>
+            <td><span class="cal-pill">490 kcal</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box">
+      <div class="tip-icon">⚡</div>
+      <div>
+        <div class="tip-title">Recuerda: 5 comidas al día</div>
+        <div class="tip-text">Ejercicio + Alimentación = Vida saludable. La glucosa es clave para la energía. Malos hábitos → enfermedades. Si realizas una sesión de 45 minutos, ¡come PASTA!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="page" id="page-feedback" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>FEEDBACK</h2>
+    </div>
+    <div class="feedback-grid">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="upload-zone" onclick="showToast('📹 Función disponible en versión completa')">
+          <div class="upload-icon">📹</div>
+          <div class="upload-title">Sube tu vídeo</div>
+          <div class="upload-sub">Sube aquí tu video para poder evaluar tus ejercicios</div>
+        </div>
+        <div class="upload-zone" onclick="showToast('📸 Función disponible en versión completa')">
+          <div class="upload-icon">📸</div>
+          <div class="upload-title">Sube tu foto</div>
+          <div class="upload-sub">Sube también tu foto de progreso</div>
+        </div>
+      </div>
+      <div class="feedback-form">
+        <h3>ENVÍA TU FEEDBACK</h3>
+        <div class="form-group">
+          <label class="form-label">Tu nombre</label>
+          <input class="form-input" type="text" placeholder="Nombre completo" id="fb-nombre">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ejercicio realizado</label>
+          <input class="form-input" type="text" placeholder="Ej: Burpees, Sentadillas..." id="fb-ejercicio">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Comentario</label>
+          <textarea class="form-textarea" placeholder="¿Cómo fue la sesión? ¿Qué mejorarías?" id="fb-comentario"></textarea>
+        </div>
+        <button class="btn-submit" onclick="enviarFeedback()">ENVIAR FEEDBACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEÑAS -->
+  <div class="page" id="page-resenas" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>RESEÑAS</h2>
+    </div>
+    <div class="resenas-grid" id="resenas-grid"></div>
+  </div>
+
+  <!-- CONTACTAME -->
+  <div class="page" id="page-contacto" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>CONTACTAME</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon-wrap">👤</div>
+          <div>
+            <div class="contact-label">Info sobre mí</div>
+            <div class="contact-value">Sol Herrera · Virtual Trainer</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-wrap">📞</div>
+          <div>
+            <div class="contact-label">Número</div>
+            <div class="contact-value">776 911 189</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-wrap">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">virtual@mail.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>ESCRÍBEME</h3>
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input class="form-input" type="text" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mensaje</label>
+          <textarea class="form-textarea" placeholder="¿En qué puedo ayudarte?"></textarea>
+        </div>
+        <button class="btn-submit" onclick="showToast('✅ Mensaje enviado correctamente')">ENVIAR MENSAJE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO SOBRE MI -->
+  <div class="page" id="page-info" style="overflow-y:auto;">
+    <div class="page-header">
+      <div class="page-header-bar"></div>
+      <h2>INFO SOBRE MÍ</h2>
+    </div>
+    <div class="info-hero">
+      <div class="info-avatar-big">👩</div>
+      <div>
+        <div class="info-name">SOL HERRERA</div>
+        <div class="info-role">Virtual Trainer · Fitness & Nutrition Coach</div>
+        <div class="info-desc">Mi objetivo es incorporar la inteligencia artificial en nuestros logros deportivos. Creo en que ejercicio + alimentación = vida saludable, y quiero ayudarte a conseguir tus metas con un plan personalizado.</div>
+      </div>
+    </div>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-card-icon">🏆</div>
+        <div class="info-card-title">Mi objetivo</div>
+        <div class="info-card-text">Incorporar la inteligencia artificial en nuestros logros deportivos para hacerlos más accesibles y efectivos.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🔬</div>
+        <div class="info-card-title">Investigación</div>
+        <div class="info-card-text">Análisis de fuentes fiables sobre salud, nutrición y tipos de ejercicio: fuerza, resistencia y aeróbicos.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💡</div>
+        <div class="info-card-title">Método</div>
+        <div class="info-card-text">Rutinas dinámicas y personalizadas con dieta equilibrada y seguimiento semanal para resultados reales.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// NAVIGATION
+const pages = {
+  home: 'INICIO',
+  sesiones: 'SESIONES',
+  ejercicios: 'EJERCICIOS FÍSICOS',
+  dieta: 'DIETA SALUDABLE',
+  feedback: 'FEEDBACK',
+  resenas: 'RESEÑAS',
+  contacto: 'CONTACTAME',
+  info: 'INFO SOBRE MÍ'
+};
+
+function navigate(pageId, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('topbar-title').textContent = pages[pageId] || pageId.toUpperCase();
+  document.getElementById('main').scrollTop = 0;
+  if (window.innerWidth <= 768) closeSidebar();
+}
+
+// SIDEBAR MOBILE
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// CALENDAR
+let calDate = new Date(2025, 4, 1); // May 2025
+const sessionDays = [3, 6, 10, 13, 17, 20, 24];
+const today = 7;
+
+function buildCalendar() {
+  const months = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  document.getElementById('cal-month').textContent = months[calDate.getMonth()] + ' ' + calDate.getFullYear();
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  ['L','M','X','J','V','S','D'].forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-day-name';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(calDate.getFullYear(), calDate.getMonth(), 1).getDay();
+  const offset = firstDay === 0 ? 6 : firstDay - 1;
+  const daysInMonth = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 0).getDate();
+
+  for (let i = 0; i < offset; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+    if (d === today && calDate.getMonth() === 4) el.classList.add('today');
+    if (sessionDays.includes(d) && calDate.getMonth() === 4) el.classList.add('has-session');
+    el.onclick = () => selectDay(d, el);
+    grid.appendChild(el);
+  }
+}
+
+function selectDay(d, el) {
+  document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function changeMonth(dir) {
+  calDate.setMonth(calDate.getMonth() + dir);
+  buildCalendar();
+}
+
+// SESSIONS
+const sessions = [
+  { day: 3, month: 'MAY', name: 'Sesión de Fuerza', detail: 'Burpees + Flexiones + Sentadillas · 45 min', status: 'done' },
+  { day: 6, month: 'MAY', name: 'Sesión Cardio', detail: 'Jumping Jacks + Mountain Climbers · 30 min', status: 'done' },
+  { day: 7, month: 'MAY', name: 'Sesión Core', detail: 'Plancha + Abdominales · 40 min', status: 'pending' },
+  { day: 10, month: 'MAY', name: 'Sesión Resistencia', detail: 'Circuito completo · 50 min', status: 'pending' },
+  { day: 13, month: 'MAY', name: 'Descanso activo', detail: 'Estiramientos + Yoga suave · 20 min', status: 'pending' },
+];
+
+function buildSessions() {
+  const el = document.getElementById('sessions-list');
+  el.innerHTML = sessions.map(s => `
+    <div class="session-item ${s.status === 'done' ? 'completed' : 'upcoming'}">
+      <div class="session-date">
+        <div class="session-day">${s.day}</div>
+        <div class="session-month">${s.month}</div>
+      </div>
+      <div class="session-info">
+        <div class="session-name">${s.name}</div>
+        <div class="session-detail">${s.detail}</div>
+      </div>
+      <span class="session-status ${s.status === 'done' ? 'status-done' : 'status-pending'}">
+        ${s.status === 'done' ? '✓ Completada' : 'Pendiente'}
+      </span>
+    </div>
+  `).join('');
+}
+
+// RESEÑAS
+const resenas = [
+  { name: 'María G.', initial: 'M', color: '#1a1f5e', stars: 5, text: 'Increíble aplicación. Ha cambiado completamente mi rutina de ejercicio y alimentación. ¡100% recomendada!', date: 'Hace 2 días' },
+  { name: 'Carlos R.', initial: 'C', color: '#cc1f2d', stars: 5, text: 'Los ejercicios están muy bien explicados y la dieta es súper completa. Llevo 3 semanas y ya noto cambios.', date: 'Hace 1 semana' },
+  { name: 'Lucía M.', initial: 'L', color: '#8b0000', stars: 4, text: 'Me encanta poder organizar mis sesiones con el calendario. Mejoraría el apartado de feedback con más opciones.', date: 'Hace 2 semanas' },
+  { name: 'Andrés T.', initial: 'A', color: '#1a1f5e', stars: 5, text: 'La sección de dieta es brutal. Nunca había entendido tan bien la relación entre nutrición y rendimiento deportivo.', date: 'Hace 3 semanas' },
+  { name: 'Paula F.', initial: 'P', color: '#2d1b4e', stars: 5, text: 'Sol ha creado algo especial aquí. La IA como herramienta para el deporte es el futuro y esta app lo demuestra.', date: 'Hace 1 mes' },
+  { name: 'David S.', initial: 'D', color: '#cc1f2d', stars: 4, text: 'Muy buena app. Echo de menos algunos ejercicios de movilidad pero en general está muy completa.', date: 'Hace 1 mes' },
+];
+
+function buildResenas() {
+  const el = document.getElementById('resenas-grid');
+  el.innerHTML = resenas.map(r => `
+    <div class="resena-card">
+      <div class="resena-header">
+        <div class="resena-avatar" style="background:${r.color}">${r.initial}</div>
+        <div>
+          <div class="resena-name">${r.name}</div>
+          <div class="resena-date">${r.date}</div>
+        </div>
+      </div>
+      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="resena-text">${r.text}</div>
+    </div>
+  `).join('');
+}
+
+// FEEDBACK LOCAL
+function enviarFeedback() {
+  const nombre = document.getElementById('fb-nombre').value;
+  const ejercicio = document.getElementById('fb-ejercicio').value;
+  const comentario = document.getElementById('fb-comentario').value;
+  if (!nombre || !comentario) { showToast('⚠️ Rellena al menos tu nombre y comentario'); return; }
+  
+  const nueva = { name: nombre, initial: nombre[0].toUpperCase(), color: '#1a1f5e', stars: 5, text: comentario, date: 'Ahora mismo' };
+  resenas.unshift(nueva);
+  buildResenas();
+  document.getElementById('fb-nombre').value = '';
+  document.getElementById('fb-ejercicio').value = '';
+  document.getElementById('fb-comentario').value = '';
+  showToast('✅ ¡Gracias por tu feedback, ' + nombre + '!');
+}
+
+// INIT
+buildCalendar();
+buildSessions();
+buildResenas();
+</script>
 </body>
 </html>

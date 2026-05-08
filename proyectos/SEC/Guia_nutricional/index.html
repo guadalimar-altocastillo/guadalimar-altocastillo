@@ -1,437 +1,1114 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Página en construcción · Guadalimar Altocastillo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthyKit — Guía Nutricional</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Playfair+Display:wght@700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #e86b1a;
+    --orange-dark: #c05412;
+    --orange-light: #f4914a;
+    --cream: #faf3e0;
+    --beige: #f0e6c8;
+    --green: #4a8c3f;
+    --green-light: #6db35f;
+    --white: #ffffff;
+    --text: #2d2418;
+    --text-light: #6b5b45;
+    --gray: #e8e0d0;
+    --nav-h: 70px;
+  }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
 
-        :root {
-            --azul: #0b4a82;
-            --azul-dark: #050a19;
-            --rojo: #b84949;
-            --dorado: #d4a017;
-            --texto-claro: #f5f7fb;
-            --texto-suave: #9ea7c4;
-        }
+  /* ===== TOP HEADER ===== */
+  #header {
+    background: var(--white);
+    border-bottom: 2px solid var(--beige);
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    box-shadow: 0 2px 12px rgba(232,107,26,0.08);
+  }
 
-        body {
-            min-height: 100vh;
-            font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: radial-gradient(circle at top, #101932 0%, #050812 55%, #03040a 100%);
-            color: var(--texto-claro);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-        .bg {
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(135deg, #050812 0%, #0a1023 40%, #050812 100%);
-            z-index: -3;
-        }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(232,107,26,0.3);
+  }
 
-        .bg::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(11,74,130,0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(11,74,130,0.07) 1px, transparent 1px);
-            background-size: 80px 80px;
-            opacity: 0.6;
-        }
+  .logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
 
-        .scan {
-            position: absolute;
-            top: 0;
-            left: -60%;
-            width: 40%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
-            mix-blend-mode: screen;
-            animation: scanAnim 10s ease-in-out infinite;
-            pointer-events: none;
-            z-index: -2;
-        }
+  .logo-text span { color: var(--orange); }
 
-        .scan.second {
-            animation-delay: -5s;
-        }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
 
-        @keyframes scanAnim {
-            0%   { left: -60%; opacity: 0; }
-            10%  { opacity: 1; }
-            90%  { opacity: 1; }
-            100% { left: 120%; opacity: 0; }
-        }
+  .header-date { font-size: 12px; color: var(--text-light); font-weight: 600; }
 
-        .overlay {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 0%, transparent 40%, rgba(0,0,0,0.85) 110%);
-            z-index: -1;
-        }
+  .user-chip {
+    background: var(--cream);
+    border: 2px solid var(--beige);
+    border-radius: 20px;
+    padding: 6px 14px 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
 
-        .wrap {
-            width: 100%;
-            max-width: 620px;
-            padding: 26px;
-        }
+  .user-chip:hover { border-color: var(--orange); }
 
-        .card {
-            position: relative;
-            border-radius: 26px;
-            padding: 26px 26px 24px;
-            background: radial-gradient(circle at 0 0, rgba(11,74,130,0.4), transparent 55%),
-                        radial-gradient(circle at 100% 100%, rgba(212,160,23,0.35), transparent 55%),
-                        rgba(8,12,30,0.95);
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: 0 26px 65px rgba(0,0,0,0.9);
-            overflow: hidden;
-        }
+  .user-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: #fff;
+  }
 
-        .card::before,
-        .card::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0.25;
-        }
+  /* ===== MAIN LAYOUT ===== */
+  #app {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
 
-        .card::before {
-            width: 220px;
-            height: 220px;
-            top: -80px;
-            left: -70px;
-            background: radial-gradient(circle, rgba(11,74,130,0.9), transparent 60%);
-        }
+  /* ===== BOTTOM NAV (mobile) / SIDE NAV (desktop) ===== */
+  #sidenav {
+    width: 80px;
+    background: var(--white);
+    border-right: 2px solid var(--beige);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 8px;
+    flex-shrink: 0;
+  }
 
-        .card::after {
-            width: 260px;
-            height: 260px;
-            bottom: -110px;
-            right: -90px;
-            background: radial-gradient(circle, rgba(212,160,23,0.9), transparent 60%);
-        }
+  .snav-item {
+    width: 56px;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+  }
 
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 18px;
-        }
+  .snav-item:hover { background: var(--cream); color: var(--orange); }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
+  .snav-item.active {
+    background: linear-gradient(135deg, rgba(232,107,26,0.12), rgba(232,107,26,0.06));
+    color: var(--orange);
+  }
 
-        .logo-glow {
-            width: 68px;
-            height: 68px;
-            border-radius: 18px;
-            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5) 0, transparent 55%),
-                        linear-gradient(135deg, rgba(11,74,130,0.9), rgba(4,14,36,1));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
-                        0 16px 30px rgba(0,0,0,0.8);
-        }
+  .snav-icon { font-size: 22px; }
+  .snav-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; line-height: 1.2; }
 
-        .logo-glow img {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-        }
+  /* ===== CONTENT ===== */
+  #content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px;
+  }
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
+  .page { display: none; }
+  .page.active { display: block; }
 
-        .logo-text-main {
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-        }
+  /* ===== BIENVENIDA / HOME ===== */
+  .welcome-band {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 60%, #8b3a10 100%);
+    border-radius: 20px;
+    padding: 36px 40px;
+    color: #fff;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-        .logo-text-sub {
-            font-size: 0.78rem;
-            color: var(--texto-suave);
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
+  .welcome-band::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
 
-        .status-pill {
-            border-radius: 999px;
-            border: 1px solid rgba(212,160,23,0.6);
-            background: rgba(212,160,23,0.08);
-            color: var(--dorado);
-            font-size: 0.7rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            padding: 8px 16px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
+  .welcome-band::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
 
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--dorado);
-            animation: blink 1.6s ease-in-out infinite;
-        }
+  .welcome-greeting {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50%       { opacity: 0.2; }
-        }
+  .welcome-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
 
-        .card-body {
-            margin-top: 6px;
-            position: relative;
-            z-index: 1;
-        }
+  .welcome-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    max-width: 320px;
+    line-height: 1.6;
+  }
 
-        .card-body h1 {
-            font-size: 1.7rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
+  .welcome-emoji { font-size: 80px; position: relative; z-index: 1; }
 
-        .card-body h1 span {
-            color: var(--dorado);
-        }
+  /* FORM DATOS PERSONALES */
+  .personal-form {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(232,107,26,0.06);
+    margin-bottom: 24px;
+    border: 1px solid var(--beige);
+  }
 
-        .lead {
-            font-size: 0.93rem;
-            color: var(--texto-suave);
-            margin-bottom: 10px;
-        }
+  .section-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-        .sub {
-            font-size: 0.85rem;
-            color: rgba(196,200,222,0.92);
-            margin-bottom: 20px;
-        }
+  .section-title .dot {
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+  }
 
-        .progress-wrap {
-            margin-bottom: 18px;
-        }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-row.four { grid-template-columns: repeat(4, 1fr); }
 
-        .progress-label {
-            font-size: 0.78rem;
-            color: var(--texto-suave);
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-        }
+  .f-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
 
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            border-radius: 999px;
-            background: rgba(255,255,255,0.08);
-            overflow: hidden;
-        }
+  .f-input, .f-select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--beige);
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    transition: border 0.2s;
+  }
 
-        .progress-inner {
-            width: 70%;
-            height: 100%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, var(--azul), var(--dorado), var(--rojo));
-            position: relative;
-            overflow: hidden;
-        }
+  .f-input:focus, .f-select:focus {
+    outline: none;
+    border-color: var(--orange);
+    background: var(--white);
+  }
 
-        .progress-inner::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(120deg, rgba(255,255,255,0.7), transparent 40%, transparent 60%, rgba(255,255,255,0.7));
-            transform: translateX(-100%);
-            animation: shine 1.6s linear infinite;
-        }
+  .btn-comenzar {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(232,107,26,0.3);
+  }
 
-        @keyframes shine {
-            to { transform: translateX(100%); }
-        }
+  .btn-comenzar:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,107,26,0.4); }
 
-        .card-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+  /* QUICK CARDS */
+  .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
-        .btn {
-            border-radius: 999px;
-            border: 1px solid transparent;
-            padding: 9px 18px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-            text-decoration: none;
-        }
+  .quick-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 22px;
+    border: 2px solid var(--beige);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--azul), #1e4fa3);
-            color: #ffffff;
-            border-color: rgba(255,255,255,0.14);
-            box-shadow: 0 12px 26px rgba(0,0,0,0.85);
-        }
+  .quick-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(232,107,26,0.12); }
 
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 16px 30px rgba(0,0,0,0.9);
-        }
+  .quick-icon { font-size: 36px; margin-bottom: 10px; }
+  .quick-label { font-weight: 800; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+  .quick-sub { font-size: 12px; color: var(--text-light); }
 
-        .btn-ghost {
-            background: rgba(255,255,255,0.04);
-            color: var(--texto-claro);
-            border-color: rgba(255,255,255,0.12);
-        }
+  /* ===== RUTINA ===== */
+  .rutina-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
 
-        .btn-ghost:hover {
-            background: rgba(255,255,255,0.08);
-            transform: translateY(-1px);
-        }
+  .rutina-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text);
+  }
 
-        .btn-icon {
-            font-size: 1.05rem;
-        }
+  .rutina-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
 
-        .card-footer {
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            font-size: 0.75rem;
-            color: var(--texto-suave);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  .rutina-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px;
+    border: 2px solid var(--beige);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
 
-        .footer-left {
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
+  .rutina-card:hover { border-color: var(--orange); box-shadow: 0 6px 20px rgba(232,107,26,0.1); }
+  .rutina-card.done { border-color: var(--green); background: rgba(74,140,63,0.04); }
 
-        .footer-right {
-            opacity: 0.8;
-        }
+  .rutina-check {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 2px solid var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
 
-        @media (max-width: 620px) {
-            .card {
-                padding-inline: 20px;
-            }
-            .card-top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 14px;
-            }
-        }
-    </style>
+  .rutina-card.done .rutina-check { background: var(--green); border-color: var(--green); color: #fff; }
+
+  .rutina-ej-name { font-weight: 800; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+  .rutina-ej-meta { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+
+  .progress-bar-wrap {
+    height: 6px;
+    background: var(--beige);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    transition: width 0.4s;
+  }
+
+  .rutina-card.done .progress-bar-fill { background: linear-gradient(90deg, var(--green), var(--green-light)); }
+
+  .rutina-summary {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    border-radius: 16px;
+    padding: 24px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .rutina-summary-icon { font-size: 42px; }
+
+  .rutina-summary-title { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .rutina-summary-sub { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+  /* ===== SUEÑO ===== */
+  .sueno-hero {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border-radius: 20px;
+    padding: 28px 32px;
+    color: #fff;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .sueno-moon { font-size: 60px; }
+
+  .sueno-hero-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; margin-bottom: 4px; }
+  .sueno-hero-sub { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  .sueno-avg {
+    font-family: 'Nunito', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: #a78bfa;
+    line-height: 1;
+    margin-top: 8px;
+  }
+
+  .sueno-avg-label { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+  .sueno-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  .sueno-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--beige);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .sueno-card-title { font-weight: 800; font-size: 14px; color: var(--text); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .week-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100px;
+  }
+
+  .week-bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+
+  .week-bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, #a78bfa, #7c3aed);
+    transition: height 0.4s;
+  }
+
+  .week-bar-label { font-size: 10px; color: var(--text-light); font-weight: 600; }
+
+  .week-bar-val { font-size: 11px; font-weight: 800; color: #7c3aed; }
+
+  .cal-sueno { width: 100%; border-collapse: collapse; }
+
+  .cal-sueno th {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-align: center;
+    padding: 6px 2px;
+    text-transform: uppercase;
+  }
+
+  .cal-sueno td {
+    text-align: center;
+    padding: 5px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .cal-sueno td:hover { background: var(--cream); }
+  .cal-sueno td.good { color: var(--green); background: rgba(74,140,63,0.08); }
+  .cal-sueno td.ok { color: var(--orange); background: rgba(232,107,26,0.08); }
+  .cal-sueno td.bad { color: #dc2626; background: rgba(220,38,38,0.08); }
+  .cal-sueno td.today-s { background: #7c3aed; color: #fff; }
+
+  /* ===== DIETAS ===== */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--beige);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+
+  .tab {
+    padding: 9px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+  }
+
+  .tab.active {
+    background: var(--white);
+    color: var(--orange);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .dieta-panel { display: none; }
+  .dieta-panel.active { display: block; }
+
+  .meal-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid var(--beige);
+    transition: all 0.2s;
+  }
+
+  .meal-card:hover { border-color: var(--orange); box-shadow: 0 4px 16px rgba(232,107,26,0.08); }
+
+  .meal-time-badge {
+    background: var(--cream);
+    border: 2px solid var(--beige);
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 70px;
+    flex-shrink: 0;
+  }
+
+  .meal-time { font-size: 16px; font-weight: 800; color: var(--orange); }
+  .meal-time-label { font-size: 10px; color: var(--text-light); font-weight: 600; text-transform: uppercase; }
+
+  .meal-icon { font-size: 36px; flex-shrink: 0; }
+
+  .meal-info { flex: 1; }
+  .meal-title { font-weight: 800; font-size: 15px; color: var(--text); margin-bottom: 3px; }
+  .meal-desc { font-size: 13px; color: var(--text-light); line-height: 1.4; }
+
+  .meal-kcal {
+    text-align: center;
+    min-width: 70px;
+    flex-shrink: 0;
+  }
+
+  .kcal-num { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 900; color: var(--orange); }
+  .kcal-label { font-size: 10px; color: var(--text-light); font-weight: 600; text-transform: uppercase; }
+
+  .nutricion-banner {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    border-radius: 14px;
+    padding: 20px 24px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .nutricion-banner-icon { font-size: 36px; }
+  .nutricion-banner-title { font-weight: 800; font-size: 16px; margin-bottom: 3px; }
+  .nutricion-banner-text { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--text);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border-left: 4px solid var(--orange);
+    transform: translateY(60px);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 500;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    #sidenav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      width: 100%;
+      height: 72px;
+      flex-direction: row;
+      padding: 8px 12px;
+      border-right: none;
+      border-top: 2px solid var(--beige);
+      z-index: 100;
+      justify-content: space-around;
+    }
+
+    #app { flex-direction: column; }
+
+    #content {
+      padding: 16px;
+      padding-bottom: 90px;
+    }
+
+    .welcome-band { flex-direction: column; padding: 24px; gap: 12px; }
+    .welcome-emoji { font-size: 50px; }
+    .welcome-name { font-size: 28px; }
+
+    .quick-grid { grid-template-columns: 1fr 1fr; }
+
+    .form-row { grid-template-columns: 1fr; }
+    .form-row.four { grid-template-columns: 1fr 1fr; }
+
+    .sueno-grid { grid-template-columns: 1fr; }
+
+    .meal-card { flex-wrap: wrap; gap: 10px; }
+    .meal-time-badge { display: none; }
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(232,107,26,0.2); border-radius: 3px; }
+</style>
 </head>
 <body>
 
-<div class="bg"></div>
-<div class="scan"></div>
-<div class="scan second"></div>
-<div class="overlay"></div>
-
-<div class="wrap">
-    <div class="card">
-
-        <div class="card-top">
-            <div class="logo-area">
-                <div class="logo-glow">
-                    <!-- Ruta corregida del logo -->
-                    <img src="../../../src/logoattendis.gif" alt="Logo Attendis">
-                </div>
-                <div class="logo-text">
-                    <div class="logo-text-main">Guadalimar · Altocastillo</div>
-                    <div class="logo-text-sub">Attendis</div>
-                </div>
-            </div>
-
-            <div class="status-pill">
-                <span class="status-dot"></span>
-                En construcción
-            </div>
-        </div>
-
-        <div class="card-body">
-            <h1>Página <span>en construcción</span></h1>
-            <p class="lead">
-                Estamos trabajando en este proyecto para ofrecerte contenidos de calidad,
-                alineados con el proyecto educativo de Attendis.
-            </p>
-            <p class="sub">
-                En breve podrás consultar aquí toda la información, materiales y recursos
-                preparados por los alumnos y profesores.
-            </p>
-
-            <div class="progress-wrap">
-                <div class="progress-label">
-                    <span>Progreso estimado</span>
-                    <span>70&nbsp;%</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-inner"></div>
-                </div>
-            </div>
-
-            <div class="card-actions">
-                
-                <a href="../../../index.html" class="btn btn-ghost">
-                    <span class="btn-icon">🏠</span>
-                    Ir a la página principal
-                </a>
-            </div>
-        </div>
-
-        <div class="card-footer">
-            <div class="footer-left">
-                Proyecto educativo Attendis
-            </div>
-            <div class="footer-right">
-                Como tú lo harías
-            </div>
-        </div>
-
+<!-- HEADER -->
+<div id="header">
+  <div class="header-logo">
+    <div class="logo-icon">🥗</div>
+    <div class="logo-text">Healthy<span>Kit</span></div>
+  </div>
+  <div class="header-right">
+    <div class="header-date">📅 Mayo 2025</div>
+    <div class="user-chip">
+      <div class="user-dot">🌱</div>
+      Mi perfil
     </div>
+  </div>
 </div>
 
+<div id="app">
+  <!-- SIDE NAV -->
+  <nav id="sidenav">
+    <div class="snav-item active" onclick="goPage('home', this)">
+      <div class="snav-icon">🏠</div>
+      <div class="snav-label">Inicio</div>
+    </div>
+    <div class="snav-item" onclick="goPage('rutina', this)">
+      <div class="snav-icon">💪</div>
+      <div class="snav-label">Rutina</div>
+    </div>
+    <div class="snav-item" onclick="goPage('sueno', this)">
+      <div class="snav-icon">🌙</div>
+      <div class="snav-label">Sueño</div>
+    </div>
+    <div class="snav-item" onclick="goPage('dietas', this)">
+      <div class="snav-icon">🥗</div>
+      <div class="snav-label">Dietas</div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+    <!-- HOME / BIENVENIDA -->
+    <div class="page active" id="page-home">
+      <div class="welcome-band">
+        <div>
+          <div class="welcome-greeting">Bienvenido/a a</div>
+          <div class="welcome-name">HealthyKit</div>
+          <div class="welcome-sub">Introduce tus datos personales para empezar a llevar un registro de tu comida, ejercicio y sueño.</div>
+        </div>
+        <div class="welcome-emoji">🥦</div>
+      </div>
+
+      <div class="personal-form">
+        <div class="section-title"><div class="dot"></div> Datos Personales</div>
+        <div class="form-row">
+          <div class="f-group">
+            <label>Nombre</label>
+            <input class="f-input" type="text" placeholder="Tu nombre" id="p-nombre">
+          </div>
+          <div class="f-group">
+            <label>Sexo</label>
+            <select class="f-select" id="p-sexo">
+              <option value="">Seleccionar</option>
+              <option>Mujer</option>
+              <option>Hombre</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row four">
+          <div class="f-group">
+            <label>Edad</label>
+            <input class="f-input" type="number" placeholder="Años" id="p-edad" min="10" max="100">
+          </div>
+          <div class="f-group">
+            <label>Altura (cm)</label>
+            <input class="f-input" type="number" placeholder="cm" id="p-altura" min="100" max="220">
+          </div>
+          <div class="f-group">
+            <label>Peso (kg)</label>
+            <input class="f-input" type="number" placeholder="kg" id="p-peso" min="30" max="200">
+          </div>
+          <div class="f-group">
+            <label>Objetivo</label>
+            <select class="f-select" id="p-obj">
+              <option value="">Seleccionar</option>
+              <option>Perder peso</option>
+              <option>Ganar músculo</option>
+              <option>Mantenerme</option>
+              <option>Mejorar salud</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-comenzar" onclick="guardarPerfil()">¡Comenzar! 🚀</button>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card" onclick="goPage('rutina', document.querySelector('[onclick*=rutina]'))">
+          <div class="quick-icon">💪</div>
+          <div class="quick-label">Rutina de hoy</div>
+          <div class="quick-sub">Apunta tus ejercicios</div>
+        </div>
+        <div class="quick-card" onclick="goPage('sueno', document.querySelector('[onclick*=sueno]'))">
+          <div class="quick-icon">🌙</div>
+          <div class="quick-label">Registro de Sueño</div>
+          <div class="quick-sub">Estadísticas del mes</div>
+        </div>
+        <div class="quick-card" onclick="goPage('dietas', document.querySelector('[onclick*=dietas]'))">
+          <div class="quick-icon">🥗</div>
+          <div class="quick-label">Plan de Dieta</div>
+          <div class="quick-sub">Menú semanal completo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUTINA -->
+    <div class="page" id="page-rutina">
+      <div class="rutina-header">
+        <div class="rutina-titulo">Rutina de Ejercicios</div>
+        <span style="font-size:12px;color:var(--text-light);font-weight:700;">Marca los completados ✓</span>
+      </div>
+
+      <div class="rutina-grid" id="rutina-grid"></div>
+
+      <div class="rutina-summary">
+        <div class="rutina-summary-icon">🏆</div>
+        <div>
+          <div class="rutina-summary-title">¡Cada sesión cuenta!</div>
+          <div class="rutina-summary-sub">5 comidas al día · La glucosa es clave para la energía · Malos hábitos → enfermedades. Si haces 45 min de ejercicio, ¡come pasta!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUEÑO -->
+    <div class="page" id="page-sueno">
+      <div class="sueno-hero">
+        <div class="sueno-moon">🌙</div>
+        <div>
+          <div class="sueno-hero-title">Registro de Sueño</div>
+          <div class="sueno-hero-sub">Estadísticas del mes · Se recomienda 8h/noche</div>
+          <div class="sueno-avg" id="sueno-avg">7.4h</div>
+          <div class="sueno-avg-label">Promedio semanal</div>
+        </div>
+      </div>
+
+      <div class="sueno-grid">
+        <div class="sueno-card">
+          <div class="sueno-card-title">📊 Esta semana (horas)</div>
+          <div class="week-bars" id="week-bars"></div>
+        </div>
+        <div class="sueno-card">
+          <div class="sueno-card-title">📅 Calendario del mes</div>
+          <table class="cal-sueno" id="cal-sueno"></table>
+        </div>
+      </div>
+
+      <div class="sueno-card" style="margin-bottom:0;">
+        <div class="sueno-card-title">➕ Registrar horas de hoy</div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <div class="f-group" style="flex:1;min-width:120px;">
+            <label class="form-label" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-light);display:block;margin-bottom:6px;">Horas dormidas</label>
+            <input class="f-input" type="number" min="0" max="14" step="0.5" placeholder="Ej: 7.5" id="sueno-input">
+          </div>
+          <button class="btn-comenzar" style="margin-top:22px;" onclick="registrarSueno()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIETAS -->
+    <div class="page" id="page-dietas">
+      <div class="rutina-titulo" style="margin-bottom:20px;">Plan de Dietas</div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchDieta('s1', this)">Semana 1</div>
+        <div class="tab" onclick="switchDieta('s2', this)">Semana 2</div>
+        <div class="tab" onclick="switchDieta('comp', this)">Comparativa</div>
+      </div>
+
+      <!-- Semana 1 -->
+      <div class="dieta-panel active" id="d-s1">
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">7:30</div><div class="meal-time-label">Desayuno</div></div>
+          <div class="meal-icon">🌅</div>
+          <div class="meal-info">
+            <div class="meal-title">Desayuno</div>
+            <div class="meal-desc">Avena con frutas del bosque, nueces y miel. Vaso de leche o bebida vegetal.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">380</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">10:30</div><div class="meal-time-label">Merienda</div></div>
+          <div class="meal-icon">🍌</div>
+          <div class="meal-info">
+            <div class="meal-title">Media mañana</div>
+            <div class="meal-desc">Yogur griego natural con plátano y semillas de chía.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">180</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">14:00</div><div class="meal-time-label">Comida</div></div>
+          <div class="meal-icon">🍝</div>
+          <div class="meal-info">
+            <div class="meal-title">Comida</div>
+            <div class="meal-desc">Pasta integral con verduras salteadas (pimiento, calabacín, cebolla) y aceite de oliva.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">620</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">17:00</div><div class="meal-time-label">Merienda</div></div>
+          <div class="meal-icon">🥜</div>
+          <div class="meal-info">
+            <div class="meal-title">Merienda</div>
+            <div class="meal-desc">Frutos secos variados (30g) + infusión de manzanilla o té verde.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">210</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">21:00</div><div class="meal-time-label">Cena</div></div>
+          <div class="meal-icon">🐟</div>
+          <div class="meal-info">
+            <div class="meal-title">Cena</div>
+            <div class="meal-desc">Salmón al horno con brócoli al vapor y patata cocida. Aceite de oliva virgen extra.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">490</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="nutricion-banner">
+          <div class="nutricion-banner-icon">⚡</div>
+          <div>
+            <div class="nutricion-banner-title">Total Semana 1 · 1.880 kcal/día</div>
+            <div class="nutricion-banner-text">Dieta equilibrada rica en carbohidratos complejos, proteínas de calidad y grasas saludables. Ideal para días de entrenamiento intenso.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semana 2 -->
+      <div class="dieta-panel" id="d-s2">
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">7:30</div><div class="meal-time-label">Desayuno</div></div>
+          <div class="meal-icon">🥑</div>
+          <div class="meal-info">
+            <div class="meal-title">Desayuno</div>
+            <div class="meal-desc">Tostadas de pan integral con aguacate, huevo pochado y tomate cherry.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">420</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">10:30</div><div class="meal-time-label">Merienda</div></div>
+          <div class="meal-icon">🍎</div>
+          <div class="meal-info">
+            <div class="meal-title">Media mañana</div>
+            <div class="meal-desc">Fruta de temporada variada (manzana, naranja o pera).</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">120</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">14:00</div><div class="meal-time-label">Comida</div></div>
+          <div class="meal-icon">🍗</div>
+          <div class="meal-info">
+            <div class="meal-title">Comida</div>
+            <div class="meal-desc">Arroz integral con pollo a la plancha y ensalada verde con vinagreta de limón.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">580</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">17:00</div><div class="meal-time-label">Merienda</div></div>
+          <div class="meal-icon">🥤</div>
+          <div class="meal-info">
+            <div class="meal-title">Merienda</div>
+            <div class="meal-desc">Batido proteico de chocolate con leche semidesnatada o bebida de avena.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">250</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-time-badge"><div class="meal-time">21:00</div><div class="meal-time-label">Cena</div></div>
+          <div class="meal-icon">🥚</div>
+          <div class="meal-info">
+            <div class="meal-title">Cena</div>
+            <div class="meal-desc">Tortilla de verduras (espinacas, champiñones, pimiento) con pan integral.</div>
+          </div>
+          <div class="meal-kcal"><div class="kcal-num">380</div><div class="kcal-label">kcal</div></div>
+        </div>
+        <div class="nutricion-banner">
+          <div class="nutricion-banner-icon">🥦</div>
+          <div>
+            <div class="nutricion-banner-title">Total Semana 2 · 1.750 kcal/día</div>
+            <div class="nutricion-banner-text">Plan algo más ligero, ideal para días de descanso o actividad moderada. Mayor aporte de verduras y proteína de alta calidad.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparativa -->
+      <div class="dieta-panel" id="d-comp">
+        <div style="background:var(--white);border-radius:16px;border:1px solid var(--beige);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:var(--orange);">
+                <th style="padding:14px 16px;color:#fff;font-size:13px;text-align:left;">Comida</th>
+                <th style="padding:14px 16px;color:#fff;font-size:13px;text-align:left;">Semana 1</th>
+                <th style="padding:14px 16px;color:#fff;font-size:13px;text-align:left;">Semana 2</th>
+                <th style="padding:14px 16px;color:#fff;font-size:13px;text-align:center;">Diferencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--beige);">
+                <td style="padding:14px 16px;font-weight:700;color:var(--text);">Desayuno</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Avena con frutas</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Tostadas aguacate + huevo</td>
+                <td style="padding:14px 16px;text-align:center;"><span style="background:rgba(220,38,38,0.1);color:#dc2626;font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;">+40 kcal</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--beige);">
+                <td style="padding:14px 16px;font-weight:700;color:var(--text);">Media mañana</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Yogur griego + plátano</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Fruta de temporada</td>
+                <td style="padding:14px 16px;text-align:center;"><span style="background:rgba(74,140,63,0.1);color:var(--green);font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;">-60 kcal</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--beige);">
+                <td style="padding:14px 16px;font-weight:700;color:var(--text);">Comida</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Pasta integral verduras</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Arroz + pollo + ensalada</td>
+                <td style="padding:14px 16px;text-align:center;"><span style="background:rgba(74,140,63,0.1);color:var(--green);font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;">-40 kcal</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--beige);">
+                <td style="padding:14px 16px;font-weight:700;color:var(--text);">Merienda</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Frutos secos + infusión</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Batido proteico</td>
+                <td style="padding:14px 16px;text-align:center;"><span style="background:rgba(220,38,38,0.1);color:#dc2626;font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;">+40 kcal</span></td>
+              </tr>
+              <tr>
+                <td style="padding:14px 16px;font-weight:700;color:var(--text);">Cena</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Salmón + brócoli</td>
+                <td style="padding:14px 16px;color:var(--text-light);font-size:13px;">Tortilla de verduras</td>
+                <td style="padding:14px 16px;text-align:center;"><span style="background:rgba(74,140,63,0.1);color:var(--green);font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;">-110 kcal</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr style="background:var(--cream);">
+                <td style="padding:14px 16px;font-weight:800;color:var(--text);">TOTAL</td>
+                <td style="padding:14px 16px;font-weight:800;color:var(--orange);">1.880 kcal</td>
+                <td style="padding:14px 16px;font-weight:800;color:var(--orange);">1.750 kcal</td>
+                <td style="padding:14px 16px;text-align:center;font-weight:800;color:var(--green);">-130 kcal</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// NAV
+function goPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.snav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('content').scrollTop = 0;
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// PERFIL
+function guardarPerfil() {
+  const nombre = document.getElementById('p-nombre').value;
+  if (!nombre) { showToast('⚠️ Introduce al menos tu nombre'); return; }
+  showToast('✅ ¡Perfil guardado, ' + nombre + '! Bienvenido/a a HealthyKit');
+}
+
+// RUTINA
+const ejercicios = [
+  { name: 'Burpees', meta: '3 × 12 reps', prog: 0 },
+  { name: 'Flexiones', meta: '3 × 15 reps', prog: 0 },
+  { name: 'Plancha', meta: '3 × 1 minuto', prog: 0 },
+  { name: 'Sentadillas', meta: '4 × 20 reps', prog: 0 },
+  { name: 'Jumping Jacks', meta: '3 × 30 reps', prog: 0 },
+  { name: 'Mountain Climbers', meta: '3 × 40 seg', prog: 0 },
+];
+
+function buildRutina() {
+  const grid = document.getElementById('rutina-grid');
+  grid.innerHTML = ejercicios.map((e, i) => `
+    <div class="rutina-card ${e.done ? 'done' : ''}" id="rcard-${i}">
+      <div class="rutina-check" onclick="toggleEj(${i})">${e.done ? '✓' : ''}</div>
+      <div class="rutina-ej-name">${e.name}</div>
+      <div class="rutina-ej-meta">${e.meta}</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${e.done ? 100 : e.prog}%"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleEj(i) {
+  ejercicios[i].done = !ejercicios[i].done;
+  ejercicios[i].prog = ejercicios[i].done ? 100 : 0;
+  buildRutina();
+  const done = ejercicios.filter(e => e.done).length;
+  if (done === ejercicios.length) showToast('🏆 ¡Rutina completa! ¡Excelente trabajo!');
+  else showToast(ejercicios[i].done ? '✅ ' + ejercicios[i].name + ' completado' : '↩️ ' + ejercicios[i].name + ' desmarcado');
+}
+
+// SUEÑO
+const suenoData = [7, 6.5, 8, 7.5, 6, 8.5, 7];
+const dias = ['L','M','X','J','V','S','D'];
+
+function buildSueno() {
+  // Barras semanales
+  const barsEl = document.getElementById('week-bars');
+  const max = Math.max(...suenoData);
+  barsEl.innerHTML = suenoData.map((h, i) => `
+    <div class="week-bar-col">
+      <div class="week-bar-val">${h}h</div>
+      <div class="week-bar" style="height:${(h / max) * 80}px;"></div>
+      <div class="week-bar-label">${dias[i]}</div>
+    </div>
+  `).join('');
+
+  // Actualizar promedio
+  const avg = (suenoData.reduce((a,b) => a+b, 0) / suenoData.length).toFixed(1);
+  document.getElementById('sueno-avg').textContent = avg + 'h';
+
+  // Calendario Mayo
+  const cal = document.getElementById('cal-sueno');
+  const mesData = [
+    null,null,null,7,8,6.5,7.5,
+    6,8,7,7.5,8.5,6,7,
+    8,7,6.5,7.5,8,6,7,
+    8.5,7,8,6.5,7,8,6,
+    7,7.5,8
+  ];
+
+  let html = '<tr>';
+  ['L','M','X','J','V','S','D'].forEach(d => html += `<th>${d}</th>`);
+  html += '</tr>';
+
+  // May 2025 starts on Thursday (offset 3)
+  let dayCount = 1;
+  for (let w = 0; w < 5; w++) {
+    html += '<tr>';
+    for (let d = 0; d < 7; d++) {
+      const idx = w * 7 + d;
+      if ((w === 0 && d < 3) || dayCount > 31) {
+        html += '<td></td>';
+      } else {
+        const h = mesData[idx - 3] || null;
+        let cls = '';
+        if (dayCount === 7) cls = 'today-s';
+        else if (h !== null) {
+          cls = h >= 7.5 ? 'good' : h >= 6.5 ? 'ok' : 'bad';
+        }
+        html += `<td class="${cls}">${dayCount}</td>`;
+        dayCount++;
+        if (dayCount > 31) { html += '</tr>'; break; }
+      }
+    }
+    html += '</tr>';
+  }
+
+  cal.innerHTML = html;
+}
+
+function registrarSueno() {
+  const val = parseFloat(document.getElementById('sueno-input').value);
+  if (isNaN(val) || val < 0 || val > 14) { showToast('⚠️ Introduce un valor entre 0 y 14 horas'); return; }
+  suenoData[6] = val; // update today (sunday)
+  buildSueno();
+  document.getElementById('sueno-input').value = '';
+  showToast('😴 Sueño registrado: ' + val + ' horas');
+}
+
+// DIETAS TABS
+function switchDieta(id, el) {
+  document.querySelectorAll('.dieta-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('d-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+// INIT
+buildRutina();
+buildSueno();
+</script>
 </body>
 </html>
